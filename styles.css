@@ -1,0 +1,264 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+/* * is the universal selector, meaning "select every element."
+This sets the margin and padding of every element to 0.
+Why? Because browsers have default spacing, and we want a clean starting point for our animation. */
+body {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: #0892a5;
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    
+}
+.ds-flex{
+    display: flex;
+    flex-wrap: wrap;
+}
+.navbar{
+    justify-content: space-between;
+    height: 30px;
+    margin: 30px 70px 20px 70px;
+}
+.logo {
+   font-size: 20px; 
+   letter-spacing: 1.5px;
+   color: #f0ebd8;
+}
+h2 span {
+    color: #814b2e;
+}
+.buttons button {
+    background-color: #f0ebd8;
+    padding: 10px;
+    width: 100px;
+    margin-right: 15px;
+    border-radius: 10px;
+    color: #814b2e;
+    font-size: 15px;
+    font-weight: bold;
+    border: 2px solid #f0ebd8;
+    transition: transform 0.3s ease-in;
+}
+.buttons .btn-2{
+    color: #f0ebd8;
+    background-color: #bb7e58;
+    border: 2px solid #bb7e58;
+}
+
+.buttons button:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+
+header {
+    margin-top: 40px;
+}
+header h1{
+    justify-content: center;
+    letter-spacing: 1.2px;
+    color: #f0ebd8;
+    font-size: 35px;
+    
+}
+header p{
+    justify-content: center;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    font-weight: 400;
+    color: #d3d3d3;
+}
+
+
+
+.gallery{
+    gap: 20px;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 20px 20px;
+}
+
+.card{
+    position: relative;
+    flex: 0 0 340px;
+    max-width: 360px;
+    opacity: hidden;
+}
+
+.card img{
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.3);
+}
+
+.overlay {
+    position:absolute;
+    inset: 0;   
+ /* top:0; left:0; right:0; bottom:0; */
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    padding: 20px;
+    border-radius: 20px;
+    transition: opacity 0.3s ease;
+}
+ .card:hover .overlay {
+    opacity: 1;
+ }
+ .overlay h3 {
+    margin-bottom: 5px;
+}
+
+.overlay p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.overlay a {
+    color: #FFD700;
+    text-decoration: none;
+}
+
+.overlay a:hover {
+    text-decoration: underline;
+}
+
+.explore-btn {
+    padding: 8px;
+    background: #f0ebd8;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    color: black;
+    width: 30%;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+
+}
+
+.explore-btn:hover {
+    background: #FFD700;
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+.wave {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url(wave.png);
+    background-size: 1000px 100px;
+}
+/* position: absolute; → Positions each wave layer relative to the body (because the body is relative).
+bottom: 0; left: 0; → Places the wave at the bottom-left corner of the screen.
+width: 100%; → Makes the wave span the full width of the screen.
+height: 100px; → Height of the wave image.
+background: url(wave.png); → Loads your wave image.
+background-size: 1000px 100px; → Resizes the image so it’s 1000px wide and 100px high.
+This lets us shift the image horizontally for animation. */
+
+.wave.wave1 {
+    animation: animate 30s linear infinite;
+    z-index: 1000;
+    opacity: 1;
+    animation-delay: 0s;
+    bottom: 0;
+}
+/* z-index → Controls which wave is in front.
+opacity → Makes some waves more transparent to create a depth effect.
+animation speed → Different movement speeds give a realistic parallax effect.
+bottom position → Slightly shifts them vertically to make them look separate.
+Moves slowly (30s for one cycle).
+Fully visible (opacity: 1).
+At the very front (z-index: 1000). */
+
+.wave.wave2 {
+    animation: animate2 15s linear infinite;
+    z-index: 999;
+    opacity: 0.5;
+    animation-delay: -5s;
+    bottom: 10px;
+}
+/* Moves faster (15s cycle).
+More transparent.
+Starts animation slightly earlier.
+Slightly higher position. */
+
+.wave.wave3{
+    animation: animate3 30s linear infinite;
+    z-index: 998;
+    opacity: 0.2;
+    animation-delay: -2s;
+    bottom: 15px;
+}
+.wave.wave4 {
+    animation: animate4 5s linear infinite;
+    z-index: 997;
+    opacity: 0.7;
+    animation-delay: -5s;
+    bottom: 20px;
+}
+
+
+@keyframes animate {
+    0% {
+        background-position-x: 0px;
+    }
+    100% {
+        background-position-x: 1000px;
+    } 
+}}
+
+/* @keyframes → Defines the steps of an animation.
+background-position-x → Shifts the background image horizontally.
+From 0px to -1000px → Moves the background left by the full image width, creating a loop.
+This works because background-repeat is automatic for images unless you turn it off, so it looks continuous.
+ */
+
+@keyframes animate2 {
+    0% {
+        background-position-x: 0px;
+    }
+    100% {
+        background-position-x: -1000px;
+    } 
+}
+@keyframes animate3 {
+    0% {
+        background-position-x: 0px;
+    }
+    100% {
+        background-position-x: -1000px;
+    } 
+}
+@keyframes animate4 {
+    0% {
+        background-position-x: 0px;
+    }
+    100% {
+        background-position-x: -1000px;
+    } 
+}
